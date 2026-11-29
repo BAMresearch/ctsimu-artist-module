@@ -606,6 +606,20 @@ namespace eval ::ctsimu {
 				set ::Xdetector(FFCorrRun) 0
 			}
 
+			# Extra parameters
+			# -----------------
+			my set variable_list [::ctsimu::get_value $jsonstring {simulation aRTist set_any_variable} ""]
+			foreach variable [my get variable_list] {
+				set var [dict get $variable name]
+				::ctsimu::info "Found setting for variable $var..."
+				if { [info exists $var] } {
+					set $var [dict get $variable value]
+				} else {
+					::ctsimu::warning "Variable $var does not exists."
+				}
+			}
+
+
 			# What has been loaded?
 			my set loaded_compute_detector  [my get onload_compute_detector]
 			my set loaded_compute_source    [my get onload_compute_source]

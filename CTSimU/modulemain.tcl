@@ -8,7 +8,7 @@ proc Info {} {
 	return [dict create \
 		Name        CTSimU \
 		Description "CTSimU Scenario Loader" \
-		Version     "1.2.4" \
+		Version     "1.2.5" \
 	]
 }
 

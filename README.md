@@ -278,7 +278,13 @@ The module supports additional parameters that are specific for aRTist. These ca
 	        "ratio":     {"value": 10, "unit": "%"}
 	      },
 	      "primary_energies": false,
-	      "primary_intensities": false
+	      "primary_intensities": false,
+		  "set_any_variable": [
+            {
+              "name": "::XDetector::XDetector(NoiseSeed)",
+              "value": 12345
+            }
+          ]
 	    }
 	  }
 	}
@@ -314,6 +320,9 @@ For example:
 Note: the aRTist package file (`.artp`) should not be part of the git repository. Instead, it can be uploaded to Github as a file attachment to a new release.
 
 ## Version History
+
+### 1.2.5
++ Set any aRTist variables using name-value pairs in the software section of the scenario.  
 
 ### 1.2.4
 + Bug fixes:

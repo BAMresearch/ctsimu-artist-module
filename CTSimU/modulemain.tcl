@@ -934,6 +934,9 @@ proc loadScene { json_filename } {
 		::SceneView::ViewAllCmd
 		showProjection_GUI
 		::ctsimu::status_info "Ready."
+
+		set ::Xray(Project) "CTSimU-[file rootname [file tail $json_filename]]"
+		::aRTist::setMainWindowTitle
 	}
 }
 

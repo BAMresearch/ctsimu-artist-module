@@ -277,6 +277,7 @@ The module supports additional parameters that are specific for aRTist. These ca
 	        "extension": {"value":  2, "unit": "mm"},
 	        "ratio":     {"value": 10, "unit": "%"}
 	      },
+		  "noise_factor": {"value": 1.5},
 	      "primary_energies": false,
 	      "primary_intensities": false,
 		  "set_any_variable": [
@@ -298,6 +299,7 @@ The module supports additional parameters that are specific for aRTist. These ca
 | `simulation aRTist scattering_image_interval`         | yes         | no                                                 |
 | `simulation aRTist long_range_unsharpness extension`  | yes         | yes                                                |
 | `simulation aRTist long_range_unsharpness ratio`      | yes         | yes                                                |
+| `simulation aRTist noise_factor`                      | yes         | yes                                                |
 | `simulation aRTist primary_energies`                  | yes         | no                                                 |
 | `simulation aRTist primary_intensities`               | yes         | no                                                 |
 
@@ -322,6 +324,8 @@ Note: the aRTist package file (`.artp`) should not be part of the git repository
 ## Version History
 
 ### 1.2.5
++ The aRTist project name will be derived from the scenario file name.
++ Set noise factor in the software section of the scenario.  
 + Set any aRTist variables using name-value pairs in the software section of the scenario.  
 
 ### 1.2.4

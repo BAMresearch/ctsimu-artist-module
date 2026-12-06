@@ -136,6 +136,7 @@ namespace eval ::ctsimu {
 				# "off", "snr_at_imax", "file"
 			my set snr_at_imax      100
 			my set noise_characteristics_file "" "string"
+			my set noise_factor     1
 
 			# Unsharpness:
 			my set unsharpness_mode "off" "string"
@@ -202,6 +203,7 @@ namespace eval ::ctsimu {
 			append us "_[my get mtf_file]"
 			append us "_[my get long_range_unsharpness]"
 			append us "_[my get long_range_ratio]"
+			append us "_[my get noise_factor]"
 			append us "_[my get scintillator_thickness]"
 			if { [my get scintillator_material_id] != "null" } {
 				append us "_[$_material_manager density [my get scintillator_material_id]]"
@@ -371,6 +373,7 @@ namespace eval ::ctsimu {
 			# Noise:
 			my set_parameter_from_key snr_at_imax $detprops {noise snr_at_imax} "null"
 			my set_parameter_from_key noise_characteristics_file $detprops {noise noise_characteristics_file} "null"
+			my set_parameter_from_key noise_factor $jobj {simulation aRTist noise_factor} 1
 
 			# Decide on noise mode:
 			if { [my get noise_characteristics_file] != "null" } {
@@ -521,6 +524,13 @@ namespace eval ::ctsimu {
 						::XDetector::UnsharpnessOverrideSet
 					}
 
+					# Noise factor
+					if { [my get noise_factor] != 1 } {
+						set ::Xdetector(NoiseFactorOn) 1
+						::XDetector::NoiseFactorSet
+						set ::Xdetector(NoiseFactor) [my get noise_factor]
+					}
+
 					::XDetector::UpdateGeometry %W
 
 					# Check if a temp file already exists:
@@ -533,7 +543,19 @@ namespace eval ::ctsimu {
 						XDetector::write_aRTdet $detector_temp_file $aRTist_detector
 					}
 
+					# Open a detector model in aRTist will deactivate possible overrides.
+					# We memorize noise factor overrides...
+					set savedNoiseFactorOn $::Xdetector(NoiseFactorOn)
+					set savedNoiseFactor   $::Xdetector(NoiseFactor)
+
 					FileIO::OpenAnyGUI $detector_temp_file
+
+					# We restore overrides...
+					if { $savedNoiseFactorOn } {
+						set ::Xdetector(NoiseFactorOn) $savedNoiseFactorOn
+						::XDetector::NoiseFactorSet
+						set ::Xdetector(NoiseFactor) $savedNoiseFactor
+					}
 				}
 			}
 		}

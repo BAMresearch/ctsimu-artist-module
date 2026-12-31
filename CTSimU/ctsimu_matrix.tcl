@@ -13,6 +13,7 @@ namespace eval ::ctsimu {
 			# Create a matrix with the given number of rows and columns.
 			set _n_cols $nCols
 			set _n_rows $nRows
+			set _rows [list]
 
 			for { set r 0 } { $r < $_n_rows} { incr r } {
 				set row [list]
@@ -126,7 +127,7 @@ namespace eval ::ctsimu {
 				if {[llength $row_value_list] == $_n_cols} {
 					lset _rows $index $row_value_list
 				} else {
-					::ctsimu::fail "::ctsimu::matrix::set_row: Cannot set row vector with [llength $row_vector] elements for a matrix that has $_n_cols columns."
+					::ctsimu::fail "::ctsimu::matrix::set_row: Cannot set row vector with [llength $row_value_list] elements for a matrix that has $_n_cols columns."
 				}
 			} else {
 				::ctsimu::fail "::ctsimu::matrix::set_row: Cannot set row at index $index for a matrix that only has $_n_rows rows."
@@ -141,7 +142,7 @@ namespace eval ::ctsimu {
 						lset _rows $row $index [lindex $col_value_list $row]
 					}
 				} else {
-					::ctsimu::fail "::ctsimu::matrix::set_col: Cannot set column vector with [llength $col_vector] elements for a matrix that has $_n_rows rows."
+					::ctsimu::fail "::ctsimu::matrix::set_col: Cannot set column vector with [llength $col_value_list] elements for a matrix that has $_n_rows rows."
 				}
 			} else {
 				::ctsimu::fail "::ctsimu::matrix::set_col: Cannot set column at index $index for a matrix that only has $_n_cols columns."
